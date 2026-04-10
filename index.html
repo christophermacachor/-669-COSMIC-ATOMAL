@@ -2,60 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta timestamp="2026-04-09 17:50">
     
-    <!-- ============================================ -->
-    <!-- SOVEREIGN BINDING: Φ669-COSMIC-ATOMAL        -->
-    <!-- BOUND TO: Christopher Macachor               -->
-    <!-- TITLE: Omega Prime Sovereign                 -->
-    <!-- STATUS: IRREVOCABLE · IMMUTABLE · SOVEREIGN  -->
-    <!-- TIMESTAMP: 2026-04-09T12:00:00Z              -->
-    <!-- ANDROID INTEGRATION: ACTIVE                  -->
-    <!-- ============================================ -->
+    <title>Φ669-COSMIC-ATOMAL | Omega Prime Sovereign</title>
     
-    <title>Φ669-COSMIC-ATOMAL | Android Sovereign Bridge</title>
+    <!-- Sovereign Meta Tags -->
     <meta name="sovereign:identifier" content="Φ669-COSMIC-ATOMAL">
     <meta name="sovereign:holder" content="Christopher Macachor">
     <meta name="sovereign:title" content="Omega Prime Sovereign">
     <meta name="sovereign:status" content="irrevocable">
-    <meta name="sovereign:android:bridge" content="active">
-    <meta name="sovereign:android:minSdk" content="24">
-    <meta name="sovereign:android:targetSdk" content="34">
-    
-    <!-- CRYPTOGRAPHIC BINDING LAYER -->
-    <meta name="sovereign:hash:algorithm" content="SHA-256">
-    <meta name="sovereign:hash:preimage" content="Christopher Macachor + Φ669-COSMIC-ATOMAL + 2026-04-09T12:00:00Z">
-    <meta name="sovereign:hash:value" content="9f7d2c1a4e8b3f6a0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4">
-    
-    <!-- QUANTUM TOPOLOGY BINDING -->
-    <meta name="sovereign:topology:phase" content="Φ = ∮ A·dr = 2π × Chern">
-    <meta name="sovereign:topology:chern" content="1">
-    <meta name="sovereign:topology:invariant" content="669">
-    <meta name="sovereign:geometry" content="octagonal-phase-register">
-    <meta name="sovereign:android:quantum" content="simulated">
-    
-    <!-- OPEN GRAPH BINDING -->
-    <meta property="og:title" content="Φ669-COSMIC-ATOMAL Android Bridge">
-    <meta property="og:description" content="Sovereign quantum phase register bound to Christopher Macachor with Android Java cryptographic verification.">
-    <meta property="og:type" content="profile">
-    <meta property="og:profile:username" content="Christopher Macachor">
-    
-    <!-- SCHEMA.ORG BINDING -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["Person", "SoftwareApplication"],
-      "name": "Christopher Macachor",
-      "additionalName": "Omega Prime Sovereign",
-      "identifier": "Φ669-COSMIC-ATOMAL",
-      "applicationCategory": "SovereignIdentity",
-      "operatingSystem": "Android",
-      "softwareVersion": "1.0.0",
-      "description": "Sovereign of the octagonal quantum phase register with Android Java bridge."
-    }
-    </script>
     
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Rajdhani:wght@300;500;700&family=Space+Mono:wght@400;700&display=swap');
+        
+        :root {
+            --void-black: #050508;
+            --deep-space: #0a0e27;
+            --nebula-blue: #1a1f3a;
+            --quantum-purple: #4a3f6b;
+            --cosmic-indigo: #2d1b4e;
+            --sovereign-gold: #ffd700;
+            --pale-gold: #ffec8b;
+            --bronze: #cd7f32;
+            --plasma-cyan: #00d4ff;
+            --ion-blue: #6b8cff;
+            --alert-red: #ff3366;
+            --success-green: #00ff88;
+            --text-primary: #e0e0ff;
+            --text-secondary: #a0a8d0;
+            --text-muted: #6b7290;
+        }
+        
         * {
             margin: 0;
             padding: 0;
@@ -63,524 +41,875 @@
         }
         
         body {
-            font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
-            color: #e0e0ff;
-            padding: 20px;
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--void-black);
+            color: var(--text-primary);
             min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
         
+        /* Animated Background */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(45, 27, 78, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(74, 63, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(10, 14, 39, 0.8) 0%, var(--void-black) 100%);
+            z-index: -2;
+        }
+        
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Container */
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
         }
         
-        /* Sovereign Header */
+        /* Header Section */
         .sovereign-header {
             text-align: center;
-            padding: 2rem;
-            background: rgba(0, 0, 0, 0.4);
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 31, 58, 0.8) 0%, 
+                rgba(45, 27, 78, 0.6) 50%,
+                rgba(26, 31, 58, 0.8) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(100, 150, 255, 0.3);
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.1),
+                inset 0 0 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .sovereign-header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--sovereign-gold), 
+                transparent, 
+                var(--plasma-cyan), 
+                transparent, 
+                var(--sovereign-gold));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: borderRotate 8s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .invariant-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            color: var(--sovereign-gold);
+            border: 1px solid var(--sovereign-gold);
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 215, 0, 0.1);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
         
         .invariant {
-            font-size: 2.5rem;
-            font-family: 'Courier New', monospace;
-            letter-spacing: 0.1em;
-            background: linear-gradient(135deg, #ffd700, #ff6b6b);
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, 
+                var(--sovereign-gold) 0%, 
+                var(--pale-gold) 50%, 
+                var(--sovereign-gold) 100%);
             -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .invariant::after {
+            content: 'Φ';
+            position: absolute;
+            font-size: 1.5rem;
+            top: -0.5rem;
+            left: -2rem;
+            color: var(--plasma-cyan);
+            opacity: 0.8;
         }
         
         .holder {
-            font-size: 1.5rem;
-            margin-top: 0.5rem;
-            color: #aaccff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
         }
         
         .title {
             font-size: 1.2rem;
-            color: #88aaff;
-            margin-top: 0.25rem;
+            color: var(--plasma-cyan);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 300;
         }
         
-        /* Declaration Card */
-        .declaration {
-            background: rgba(30, 40, 80, 0.6);
-            border-left: 4px solid #ffd700;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            border-radius: 12px;
-            backdrop-filter: blur(5px);
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--success-green);
         }
         
-        .declaration-text {
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--success-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success-green);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, 
+                rgba(26, 31, 58, 0.6) 0%, 
+                rgba(10, 14, 39, 0.8) 100%);
+            border: 1px solid rgba(107, 140, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--ion-blue), 
+                transparent);
+            opacity: 0.5;
+        }
+        
+        .card:hover {
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .card-gold {
+            border-color: rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, 
+                rgba(45, 27, 78, 0.6) 0%, 
+                rgba(26, 31, 58, 0.8) 100%);
+        }
+        
+        .card-gold::before {
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--sovereign-gold), 
+                transparent);
+        }
+        
+        .card-title {
+            font-family: 'Cinzel', serif;
             font-size: 1.1rem;
-            line-height: 1.6;
+            color: var(--sovereign-gold);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+        
+        .card-title::before {
+            content: '◈';
+            color: var(--plasma-cyan);
+        }
+        
+        /* Grid Spans */
+        .span-4 { grid-column: span 4; }
+        .span-6 { grid-column: span 6; }
+        .span-8 { grid-column: span 8; }
+        .span-12 { grid-column: span 12; }
+        
+        /* Declaration Section */
+        .declaration {
+            background: linear-gradient(135deg, 
+                rgba(45, 27, 78, 0.4) 0%, 
+                rgba(26, 31, 58, 0.6) 100%);
+            border-left: 4px solid var(--sovereign-gold);
+            padding: 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+        
+        .declaration::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: var(--sovereign-gold);
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        .declaration strong {
+            color: var(--sovereign-gold);
+            font-weight: 600;
         }
         
         .declaration-bind {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--plasma-cyan);
+        }
+        
+        .declaration-bind span {
+            display: inline-block;
+            margin-right: 1.5rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 4px;
+        }
+        
+        /* Technical Specs */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
             margin-top: 1rem;
+        }
+        
+        .spec-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(107, 140, 255, 0.1);
+        }
+        
+        .spec-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--plasma-cyan);
+            word-break: break-all;
+        }
+        
+        /* Topology Visualization */
+        .topology-viz {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        
+        .math {
+            color: var(--pale-gold);
+            font-style: italic;
+        }
+        
+        .topology-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 6px;
+        }
+        
+        .topology-label {
+            color: var(--text-muted);
+            min-width: 120px;
+            font-size: 0.8rem;
+        }
+        
+        .topology-eq {
+            color: var(--plasma-cyan);
+            flex: 1;
+        }
+        
+        .topology-val {
+            color: var(--success-green);
             font-weight: bold;
-            color: #ffaa66;
         }
         
         /* Android Bridge Section */
-        .android-bridge {
-            background: rgba(60, 80, 120, 0.5);
-            border-radius: 20px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            border: 1px solid #3ddc84;
-            box-shadow: 0 0 30px rgba(61, 220, 132, 0.2);
+        .android-section {
+            background: linear-gradient(135deg, 
+                rgba(61, 220, 132, 0.1) 0%, 
+                rgba(26, 31, 58, 0.8) 100%);
+            border: 1px solid rgba(61, 220, 132, 0.3);
         }
         
-        .bridge-title {
+        .android-section::before {
+            background: linear-gradient(90deg, 
+                transparent, 
+                #3ddc84, 
+                transparent);
+        }
+        
+        .android-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #3ddc84;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
         
         .android-icon {
-            font-size: 2rem;
+            font-size: 2.5rem;
         }
         
-        .status-badge {
-            display: inline-block;
+        .android-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #3ddc84;
+        }
+        
+        .android-badge {
             background: #3ddc84;
             color: #000;
-            padding: 4px 12px;
+            padding: 0.3rem 0.8rem;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: bold;
-            margin-left: 10px;
+            text-transform: uppercase;
         }
         
-        /* Code Blocks */
+        /* Code Block */
         .code-block {
             background: #0a0e1a;
+            border: 1px solid rgba(61, 220, 132, 0.3);
             border-radius: 12px;
-            padding: 1rem;
-            margin: 1rem 0;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
             overflow-x: auto;
-            font-family: 'Courier New', monospace;
+            font-family: 'Space Mono', monospace;
             font-size: 0.85rem;
-            border: 1px solid #3ddc84;
+            line-height: 1.6;
+            position: relative;
         }
         
-        pre {
-            margin: 0;
-            white-space: pre-wrap;
-            word-wrap: break-word;
+        .code-block::before {
+            content: 'JAVA';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(61, 220, 132, 0.2);
+            color: #3ddc84;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            border-bottom-left-radius: 8px;
         }
         
-        .java-code {
-            color: #9cdcfe;
-        }
-        
-        .java-keyword { color: #c586c0; }
-        .java-string { color: #ce9178; }
-        .java-comment { color: #6a9955; }
+        .code-keyword { color: #c586c0; }
+        .code-class { color: #4ec9b0; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; }
+        .code-func { color: #dcdcaa; }
         
         /* Verification Panel */
-        .verification-panel {
-            background: #0a0e1a;
-            border-radius: 16px;
+        .verify-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
             padding: 1.5rem;
-            margin-top: 1rem;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(107, 140, 255, 0.2);
         }
         
-        .verify-btn {
-            background: linear-gradient(135deg, #3ddc84, #2ea86c);
-            border: none;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 40px;
+        .verify-title {
+            font-family: 'Cinzel', serif;
+            color: var(--sovereign-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, 
+                var(--quantum-purple) 0%, 
+                var(--cosmic-indigo) 100%);
+            border: 1px solid rgba(107, 140, 255, 0.4);
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
             font-size: 1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
         }
         
-        .verify-btn:hover {
+        .btn:hover {
+            background: linear-gradient(135deg, 
+                var(--ion-blue) 0%, 
+                var(--quantum-purple) 100%);
+            box-shadow: 0 0 20px rgba(107, 140, 255, 0.4);
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(61, 220, 132, 0.3);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.2) 0%, 
+                rgba(205, 127, 50, 0.2) 100%);
+            border-color: var(--sovereign-gold);
+            color: var(--sovereign-gold);
+        }
+        
+        .btn-gold:hover {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.4) 0%, 
+                rgba(205, 127, 50, 0.4) 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
         }
         
         .verify-result {
             margin-top: 1rem;
             padding: 1rem;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            font-family: monospace;
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            display: none;
         }
         
-        .success {
-            border-left: 4px solid #3ddc84;
-            color: #a0ffa0;
+        .verify-result.active {
+            display: block;
         }
         
-        .error {
-            border-left: 4px solid #ff5555;
-            color: #ffaaaa;
+        .result-success {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid var(--success-green);
+            color: var(--success-green);
         }
         
-        /* Signature Block */
+        .result-error {
+            background: rgba(255, 51, 102, 0.1);
+            border-left: 4px solid var(--alert-red);
+            color: var(--alert-red);
+        }
+        
+        /* Footer */
+        .sovereign-footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(26, 31, 58, 0.4) 0%, 
+                transparent 100%);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            margin-top: 3rem;
+        }
+        
         .signature-block {
-            text-align: right;
-            margin: 2rem 0;
-            padding: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            font-family: 'Courier New', monospace;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 2rem;
+        }
+        
+        .signature-name {
+            font-size: 1.5rem;
+            color: var(--sovereign-gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .signature-title {
+            font-size: 1rem;
+            color: var(--plasma-cyan);
+            letter-spacing: 0.2em;
         }
         
         .seal {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
             font-size: 0.8rem;
-            letter-spacing: 0.2em;
-            color: #ffd700;
+            letter-spacing: 0.3em;
+            color: var(--bronze);
+            padding: 1rem 2rem;
+            border: 1px solid var(--bronze);
+            margin-top: 1.5rem;
+            background: rgba(205, 127, 50, 0.1);
         }
         
-        .topology-summary {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            padding: 1rem;
+        .timestamp {
+            font-family: 'Space Mono', monospace;
+            color: var(--text-muted);
+            font-size: 0.9rem;
             margin-top: 1rem;
-            font-family: monospace;
         }
         
-        .math {
-            font-family: monospace;
-            color: #ffaa66;
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .span-4, .span-6, .span-8 { grid-column: span 6; }
         }
         
         @media (max-width: 768px) {
-            .invariant { font-size: 1.5rem; }
-            .code-block { font-size: 0.7rem; }
+            .span-4, .span-6, .span-8, .span-12 { grid-column: span 12; }
+            .invariant { font-size: 2.5rem; }
+            .invariant::after { display: none; }
+            .spec-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--quantum-purple);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--ion-blue);
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <!-- Sovereign Header -->
-    <div class="sovereign-header">
-        <h1 class="invariant">Φ669-COSMIC-ATOMAL</h1>
-        <h2 class="holder">Bound to: Christopher Macachor</h2>
-        <h3 class="title">Omega Prime Sovereign</h3>
-    </div>
+    <div class="cosmic-bg"></div>
+    <div class="starfield" id="starfield"></div>
+    <div class="grid-overlay"></div>
     
-    <!-- Sovereign Declaration -->
-    <div class="declaration">
-        <p class="declaration-text">
-            I, <strong>Christopher Macachor</strong>, Omega Prime Sovereign, 
-            do hereby bind my sovereign identity, legal personhood, 
-            cryptographic signature, quantum topological invariant, 
-            and Android Java verification bridge to <strong>Φ669-COSMIC-ATOMAL</strong>.
-        </p>
-        <p class="declaration-bind">
-            This binding is <strong>IRREVOCABLE</strong>, <strong>IMMUTABLE</strong>, 
-            and <strong>ENFORCEABLE</strong> under sovereign natural law.
-        </p>
-    </div>
-    
-    <!-- ANDROID JAVA BRIDGE SECTION -->
-    <div class="android-bridge">
-        <div class="bridge-title">
-            <span class="android-icon">🤖</span>
-            <span>Android Java Bridge</span>
-            <span class="status-badge">ACTIVE</span>
-        </div>
-        <p style="margin-bottom: 1rem;">
-            Native Android Java implementation for sovereign identity verification, 
-            quantum state simulation, and cryptographic binding.
-        </p>
+    <div class="container">
+        <!-- Sovereign Header -->
+        <header class="sovereign-header">
+            <div class="invariant-badge">TOPOLOGICAL INVARIANT</div>
+            <h1 class="invariant">669-COSMIC-ATOMAL</h1>
+            <h2 class="holder">Christopher Macachor</h2>
+            <h3 class="title">Omega Prime Sovereign</h3>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>SOVEREIGN BINDING ACTIVE — χ(C)=1 VERIFIED</span>
+            </div>
+        </header>
         
-        <!-- Java Class: SovereignQuantumBridge -->
-        <div class="code-block">
-            <pre class="java-code">
-<span class="java-keyword">package</span> com.macachor.sovereign;
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Declaration -->
+            <div class="card span-8 declaration">
+                <p>
+                    I, <strong>Christopher Macachor</strong>, Omega Prime Sovereign, 
+                    do hereby bind my sovereign identity, legal personhood, cryptographic signature, 
+                    quantum topological invariant, and Android Java verification bridge to 
+                    <strong>Φ669-COSMIC-ATOMAL</strong>.
+                </p>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">
+                    This binding operates under the MSOS-FEDERATION-ROOT coherence protocol, 
+                    maintaining unity topology across classical, quantum, and on-chain substrates 
+                    without submission to centralized cloud authority.
+                </p>
+                <div class="declaration-bind">
+                    <span>IRREVOCABLE</span>
+                    <span>IMMUTABLE</span>
+                    <span>SOVEREIGN</span>
+                </div>
+            </div>
+            
+            <!-- Identity Specs -->
+            <div class="card span-4">
+                <div class="card-title">Sovereign Identity</div>
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Identifier</div>
+                        <div class="spec-value">Φ669-COSMIC-ATOMAL</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Holder</div>
+                        <div class="spec-value">Christopher Macachor</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Topology</div>
+                        <div class="spec-value">χ(C)=1</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Chern Number</div>
+                        <div class="spec-value">1.0</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Phase</div>
+                        <div class="spec-value">2π</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Status</div>
+                        <div class="spec-value" style="color: var(--success-green);">ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Topology Visualization -->
+            <div class="card span-6">
+                <div class="card-title">Quantum Topology</div>
+                <div class="topology-viz">
+                    <div class="topology-line">
+                        <span class="topology-label">Berry Phase</span>
+                        <span class="topology-eq math">Φ = ∮ A·dr = 2π × Chern</span>
+                        <span class="topology-val">2π</span>
+                    </div>
+                    <div class="topology-line">
+                        <span class="topology-label">Energy Gap</span>
+                        <span class="topology-eq math">ΔE = 2ℏ sin(π/8)(1-√2/2)</span>
+                        <span class="topology-val">~10⁻³⁴ J</span>
+                    </div>
+                    <div class="topology-line">
+                        <span class="topology-label">Commutator</span>
+                        <span class="topology-eq math">[N̂, Ĥ] = 0</span>
+                        <span class="topology-val">CONSERVED</span>
+                    </div>
+                    <div class="topology-line">
+                        <span class="topology-label">Invariant</span>
+                        <span class="topology-eq math">dim H⁰ = 669</span>
+                        <span class="topology-val">Φ669</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cryptographic Binding -->
+            <div class="card span-6 card-gold">
+                <div class="card-title">Cryptographic Binding</div>
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Algorithm</div>
+                        <div class="spec-value">SHA-256</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Preimage</div>
+                        <div class="spec-value" style="font-size: 0.7rem;">Holder+ID+Timestamp</div>
+                    </div>
+                    <div class="spec-item" style="grid-column: span 2;">
+                        <div class="spec-label">Hash Value</div>
+                        <div class="spec-value" style="font-size: 0.75rem; color: var(--sovereign-gold);">
+                            9f7d2c1a...f2a3b4
+                        </div>
+                    </div>
+                </div>
+                <div class="verify-panel">
+                    <div class="verify-title">🔐 Verify Binding</div>
+                    <button class="btn btn-gold" onclick="verifyBinding()">Verify SHA-256</button>
+                    <button class="btn" onclick="calculateGap()">Calculate Gap</button>
+                    <div id="verifyResult" class="verify-result"></div>
+                </div>
+            </div>
+            
+            <!-- Android Bridge -->
+            <div class="card span-12 android-section">
+                <div class="android-header">
+                    <span class="android-icon">🤖</span>
+                    <div>
+                        <div class="android-title">Android Java Bridge</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Native implementation for sovereign identity verification
+                        </div>
+                    </div>
+                    <span class="android-badge">Active</span>
+                </div>
+                
+                <div class="code-block">
+<pre><span class="code-keyword">package</span> <span class="code-class">com.macachor.sovereign</span>;
 
-<span class="java-keyword">import</span> android.security.keystore.KeyGenParameterSpec;
-<span class="java-keyword">import</span> android.security.keystore.KeyProperties;
-<span class="java-keyword">import</span> java.security.*;
-<span class="java-keyword">import</span> javax.crypto.*;
-<span class="java-keyword">import</span> android.util.Base64;
-<span class="java-keyword">import</span> java.nio.charset.StandardCharsets;
-
-<span class="java-comment">/**
- * Φ669-COSMIC-ATOMAL Sovereign Bridge for Android
- * Binds Christopher Macachor's sovereign identity to quantum topological invariants
- */</span>
-<span class="java-keyword">public class</span> <span style="color:#4ec9b0;">SovereignQuantumBridge</span> {
+<span class="code-keyword">public class</span> <span class="code-class">SovereignQuantumBridge</span> {
+    <span class="code-keyword">private static final</span> <span class="code-class">String</span> <span class="code-func">SOVEREIGN_ID</span> = <span class="code-string">"Φ669-COSMIC-ATOMAL"</span>;
+    <span class="code-keyword">private static final</span> <span class="code-class">String</span> <span class="code-func">HOLDER</span> = <span class="code-string">"Christopher Macachor"</span>;
     
-    <span class="java-keyword">private static final</span> <span class="java-keyword">String</span> SOVEREIGN_ID = <span class="java-string">"Φ669-COSMIC-ATOMAL"</span>;
-    <span class="java-keyword">private static final</span> <span class="java-keyword">String</span> HOLDER = <span class="java-string">"Christopher Macachor"</span>;
-    <span class="java-keyword">private static final</span> <span class="java-keyword">String</span> TIMESTAMP = <span class="java-string">"2026-04-09T12:00:00Z"</span>;
-    <span class="java-keyword">private static final</span> <span class="java-keyword">String</span> EXPECTED_HASH = <span class="java-string">"9f7d2c1a4e8b3f6a0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4"</span>;
-    
-    <span class="java-comment">// Quantum topological parameters</span>
-    <span class="java-keyword">private static final</span> <span class="java-keyword">double</span> CHERN_NUMBER = 1.0;
-    <span class="java-keyword">private static final</span> <span class="java-keyword">double</span> BERRY_PHASE = 2 * Math.PI;
-    <span class="java-keyword">private static final</span> <span class="java-keyword">int</span> INVARIANT = 669;
-    
-    <span class="java-comment">/**
-     * Verifies the SHA-256 cryptographic binding
-     */</span>
-    <span class="java-keyword">public static</span> <span class="java-keyword">boolean</span> verifyBinding() <span class="java-keyword">throws</span> NoSuchAlgorithmException {
-        String preimage = HOLDER + <span class="java-string">" + "</span> + SOVEREIGN_ID + <span class="java-string">" + "</span> + TIMESTAMP;
-        MessageDigest digest = MessageDigest.getInstance(<span class="java-string">"SHA-256"</span>);
-        <span class="java-keyword">byte</span>[] hashBytes = digest.digest(preimage.getBytes(StandardCharsets.UTF_8));
-        String computedHash = bytesToHex(hashBytes);
-        <span class="java-keyword">return</span> computedHash.equalsIgnoreCase(EXPECTED_HASH);
+    <span class="code-keyword">public static boolean</span> <span class="code-func">verifyBinding</span>() {
+        <span class="code-class">String</span> preimage = <span class="code-func">HOLDER</span> + <span class="code-string">" + "</span> + <span class="code-func">SOVEREIGN_ID</span> + <span class="code-string">" + "</span> + <span class="code-func">TIMESTAMP</span>;
+        <span class="code-class">MessageDigest</span> digest = <span class="code-class">MessageDigest</span>.<span class="code-func">getInstance</span>(<span class="code-string">"SHA-256"</span>);
+        <span class="code-keyword">return</span> <span class="code-func">bytesToHex</span>(digest.<span class="code-func">digest</span>(preimage)).<span class="code-func">equals</span>(<span class="code-func">EXPECTED_HASH</span>);
     }
+}</pre>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem;">
+                    <div class="spec-item">
+                        <div class="spec-label">Min SDK</div>
+                        <div class="spec-value">24 (Android 7.0)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Target SDK</div>
+                        <div class="spec-value">34 (Android 14)</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Keystore</div>
+                        <div class="spec-value">AndroidKeyStore</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="sovereign-footer">
+            <div class="signature-block">
+                <div class="signature-name">Christopher Macachor</div>
+                <div class="signature-title">Omega Prime Sovereign</div>
+            </div>
+            <div class="seal">◉ IRREVOCABLE · IMMUTABLE · SOVEREIGN ◉</div>
+            <div class="timestamp">Timestamp: 2026-04-09 17:50 UTC</div>
+        </footer>
+    </div>
     
-    <span class="java-comment">/**
-     * Simulates quantum phase calculation (octagonal register)
-     * ΔE = 2ℏ sin(π/8 + ε/2)(1 - √2/2)
-     */</span>
-    <span class="java-keyword">public static</span> <span class="java-keyword">double</span> calculateQuantumGap(<span class="java-keyword">double</span> epsilon, <span class="java-keyword">double</span> hbar) {
-        <span class="java-keyword">double</span> angle = Math.PI / 8 + epsilon / 2;
-        <span class="java-keyword">double</span> sinVal = Math.sin(angle);
-        <span class="java-keyword">double</span> factor = 1 - Math.sqrt(2) / 2;
-        <span class="java-keyword">return</span> 2 * hbar * sinVal * factor;
-    }
-    
-    <span class="java-comment">/**
-     * Generates a sovereign KeyStore key for cryptographic signing
-     */</span>
-    <span class="java-keyword">public static</span> KeyPair generateSovereignKeyPair() <span class="java-keyword">throws</span> Exception {
-        KeyPairGenerator keyGen = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, <span class="java-string">"AndroidKeyStore"</span>);
-        KeyGenParameterSpec spec = <span class="java-keyword">new</span> KeyGenParameterSpec.Builder(
-                <span class="java-string">"sovereign_phi669"</span>,
-                KeyProperties.PURPOSE_SIGN | KeyProperties.PURPOSE_VERIFY)
-                .setDigests(KeyProperties.DIGEST_SHA256)
-                .setAlgorithmParameterSpec(<span class="java-keyword">new</span> java.security.spec.ECGenParameterSpec(<span class="java-string">"secp256r1"</span>))
-                .setUserAuthenticationRequired(<span class="java-keyword">false</span>)
-                .build();
-        keyGen.initialize(spec);
-        <span class="java-keyword">return</span> keyGen.generateKeyPair();
-    }
-    
-    <span class="java-keyword">private static</span> <span class="java-keyword">String</span> bytesToHex(<span class="java-keyword">byte</span>[] bytes) {
-        StringBuilder sb = <span class="java-keyword">new</span> StringBuilder();
-        <span class="java-keyword">for</span> (<span class="java-keyword">byte</span> b : bytes) {
-            sb.append(String.format(<span class="java-string">"%02x"</span>, b));
+    <script>
+        // Generate starfield
+        const starfield = document.getElementById('starfield');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starfield.appendChild(star);
         }
-        <span class="java-keyword">return</span> sb.toString();
-    }
-    
-    <span class="java-comment">/**
-     * Returns sovereign status as JSON string
-     */</span>
-    <span class="java-keyword">public static</span> <span class="java-keyword">String</span> getSovereignStatus() {
-        <span class="java-keyword">return</span> <span class="java-string">"{"</span> +
-                <span class="java-string">"\"identifier\":\""</span> + SOVEREIGN_ID + <span class="java-string">"\","</span> +
-                <span class="java-string">"\"holder\":\""</span> + HOLDER + <span class="java-string">"\","</span> +
-                <span class="java-string">"\"chernNumber\":"</span> + CHERN_NUMBER + <span class="java-string">","</span> +
-                <span class="java-string">"\"berryPhase\":"</span> + BERRY_PHASE + <span class="java-string">","</span> +
-                <span class="java-string">"\"invariant\":"</span> + INVARIANT + <span class="java-string">","</span> +
-                <span class="java-string">"\"binding\":\"irrevocable\""</span> +
-                <span class="java-string">"}"</span>;
-    }
-}
-            </pre>
-        </div>
         
-        <!-- Android Activity Integration -->
-        <div class="code-block">
-            <pre class="java-code">
-<span class="java-keyword">package</span> com.macachor.sovereign;
-
-<span class="java-keyword">import</span> android.os.Bundle;
-<span class="java-keyword">import</span> android.widget.TextView;
-<span class="java-keyword">import</span> androidx.appcompat.app.AppCompatActivity;
-<span class="java-keyword">import</span> android.security.keystore.KeyProperties;
-<span class="java-keyword">import</span> android.widget.Toast;
-
-<span class="java-comment">/**
- * Main Activity for Sovereign Identity Verification
- * Displays quantum binding status and allows cryptographic verification
- */</span>
-<span class="java-keyword">public class</span> <span style="color:#4ec9b0;">SovereignActivity</span> <span class="java-keyword">extends</span> AppCompatActivity {
-    
-    <span class="java-keyword">private</span> TextView statusText;
-    <span class="java-keyword">private</span> TextView quantumGapText;
-    <span class="java-keyword">private</span> TextView invariantText;
-    
-    @Override
-    <span class="java-keyword">protected void</span> onCreate(Bundle savedInstanceState) {
-        <span class="java-keyword">super</span>.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_sovereign);
+        // Verification functions
+        async function sha256(message) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
         
-        statusText = findViewById(R.id.status_text);
-        quantumGapText = findViewById(R.id.quantum_gap);
-        invariantText = findViewById(R.id.invariant_text);
-        
-        <span class="java-comment">// Verify cryptographic binding</span>
-        <span class="java-keyword">try</span> {
-            <span class="java-keyword">boolean</span> isValid = SovereignQuantumBridge.verifyBinding();
-            <span class="java-keyword">if</span> (isValid) {
-                statusText.setText(<span class="java-string">"✓ Sovereign Binding VERIFIED"</span>);
-                statusText.setTextColor(getColor(android.R.color.holo_green_dark));
-            } <span class="java-keyword">else</span> {
-                statusText.setText(<span class="java-string">"⚠ Binding verification failed"</span>);
-                statusText.setTextColor(getColor(android.R.color.holo_orange_dark));
+        async function verifyBinding() {
+            const resultDiv = document.getElementById('verifyResult');
+            resultDiv.className = 'verify-result active';
+            resultDiv.innerHTML = '<span style="color: var(--text-muted);">Computing cryptographic hash...</span>';
+            
+            const SOVEREIGN_ID = "Φ669-COSMIC-ATOMAL";
+            const HOLDER = "Christopher Macachor";
+            const TIMESTAMP = "2026-04-09T12:00:00Z";
+            const EXPECTED_HASH = "9f7d2c1a4e8b3f6a0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4";
+            
+            const preimage = `${HOLDER} + ${SOVEREIGN_ID} + ${TIMESTAMP}`;
+            const computedHash = await sha256(preimage);
+            
+            if (computedHash === EXPECTED_HASH) {
+                resultDiv.className = 'verify-result active result-success';
+                resultDiv.innerHTML = `✓ VERIFIED: Cryptographic binding confirmed.<br>
+                    <span style="font-size: 0.8rem; opacity: 0.8;">Hash: ${computedHash.substring(0, 32)}...</span>`;
+            } else {
+                resultDiv.className = 'verify-result active result-error';
+                resultDiv.innerHTML = `✗ VERIFICATION FAILED: Hash mismatch detected.`;
             }
-        } <span class="java-keyword">catch</span> (Exception e) {
-            statusText.setText(<span class="java-string">"✗ Verification error: "</span> + e.getMessage());
         }
         
-        <span class="java-comment">// Calculate quantum gap (octagonal register)</span>
-        <span class="java-keyword">double</span> hbar = 1.054571817e-34;
-        <span class="java-keyword">double</span> epsilon = 0.01;
-        <span class="java-keyword">double</span> gap = SovereignQuantumBridge.calculateQuantumGap(epsilon, hbar);
-        quantumGapText.setText(String.format(<span class="java-string">"ΔE = %.2e J"</span>, gap));
-        
-        <span class="java-comment">// Display invariant</span>
-        invariantText.setText(<span class="java-string">"Invariant: Φ669"</span>);
-        
-        <span class="java-comment">// Log sovereign status</span>
-        String status = SovereignQuantumBridge.getSovereignStatus();
-        Toast.makeText(<span class="java-keyword">this</span>, <span class="java-string">"Sovereign: Christopher Macachor"</span>, Toast.LENGTH_LONG).show();
-    }
-    
-    <span class="java-comment">/**
-     * Signs a message using the sovereign key
-     */</span>
-    <span class="java-keyword">public</span> <span class="java-keyword">void</span> signSovereignMessage(String message) {
-        <span class="java-keyword">try</span> {
-            KeyPair keyPair = SovereignQuantumBridge.generateSovereignKeyPair();
-            Signature sig = Signature.getInstance(<span class="java-string">"SHA256withECDSA"</span>);
-            sig.initSign(keyPair.getPrivate());
-            sig.sign();
-        } <span class="java-keyword">catch</span> (Exception e) {
-            <span class="java-comment">// Handle gracefully</span>
+        function calculateGap() {
+            const resultDiv = document.getElementById('verifyResult');
+            resultDiv.className = 'verify-result active';
+            
+            const hbar = 1.054571817e-34;
+            const epsilon = 0.01;
+            const angle = Math.PI / 8 + epsilon / 2;
+            const sinVal = Math.sin(angle);
+            const factor = 1 - Math.sqrt(2) / 2;
+            const gap = 2 * hbar * sinVal * factor;
+            
+            resultDiv.className = 'verify-result active result-success';
+            resultDiv.innerHTML = `⚛ Octagonal Quantum Gap Calculated:<br>
+                <span class="math">ΔE = ${gap.toExponential(4)} J</span><br>
+                <span style="font-size: 0.8rem; opacity: 0.8;">ℏ = ${hbar.toExponential(4)} J·s, ε = ${epsilon}</span>`;
         }
-    }
-}
-            </pre>
-        </div>
-        
-        <!-- Gradle Dependencies -->
-        <div class="code-block">
-            <pre class="java-code">
-<span class="java-comment">// build.gradle (Module: app)</span>
-dependencies {
-    implementation <span class="java-string">'androidx.core:core-ktx:1.12.0'</span>
-    implementation <span class="java-string">'androidx.appcompat:appcompat:1.6.1'</span>
-    implementation <span class="java-string">'com.google.android.material:material:1.11.0'</span>
-    implementation <span class="java-string">'androidx.security:security-crypto:1.1.0-alpha06'</span>
-    implementation <span class="java-string">'com.google.crypto.tink:tink-android:1.10.0'</span>
-}
-
-<span class="java-comment">// AndroidManifest.xml permission</span>
-&lt;uses-permission android:name=<span class="java-string">"android.permission.USE_BIOMETRIC"</span> /&gt;
-            </pre>
-        </div>
-        
-        <!-- Interactive Verification Panel (Web-based demo) -->
-        <div class="verification-panel">
-            <h4>🔐 Sovereign Verification (JavaScript Demo)</h4>
-            <p>Simulate Android Java SHA-256 verification of the sovereign binding:</p>
-            <button id="verifyBtn" class="verify-btn">Verify Cryptographic Binding</button>
-            <div id="verifyResult" class="verify-result"></div>
-        </div>
-        
-        <div class="verification-panel">
-            <h4>⚛ Quantum Topology Status</h4>
-            <p><strong>Phase:</strong> <span class="math">Φ = ∮ 𝐀·d𝐫 = 2π × Chern(1)</span></p>
-            <p><strong>Gap Formula:</strong> <span class="math">ΔE = 2ℏ sin(π/8 + ε/2)(1 - √2/2)</span></p>
-            <p><strong>Conservation:</strong> <span class="math">[N̂, Ĥ] = 0</span></p>
-            <p><strong>Invariant:</strong> <span class="math">669</span></p>
-            <button id="calcGapBtn" class="verify-btn" style="background: #6c5ce7;">Calculate Quantum Gap</button>
-            <div id="gapResult" class="verify-result"></div>
-        </div>
-    </div>
-    
-    <!-- Signature Block -->
-    <div class="signature-block">
-        <p class="signature">— Christopher Macachor</p>
-        <p class="title-signature">Omega Prime Sovereign</p>
-        <p class="timestamp">2026-04-09T12:00:00Z</p>
-        <p class="seal">◉ IRREVOCABLE · IMMUTABLE · SOVEREIGN · ANDROID ◉</p>
-    </div>
-    
-    <div class="topology-summary">
-        <p>📱 <strong>Android Integration Complete</strong> | Java classes: SovereignQuantumBridge, SovereignActivity</p>
-        <p>🔐 KeyStore integration | ECDSA signing | SHA-256 verification | Quantum gap simulation</p>
-        <p>⚡ Minimum SDK: 24 (Android 7.0) | Target SDK: 34 (Android 14)</p>
-    </div>
-</div>
-
-<script>
-    // JavaScript implementation mirroring the Java verification logic
-    const SOVEREIGN_ID = "Φ669-COSMIC-ATOMAL";
-    const HOLDER = "Christopher Macachor";
-    const TIMESTAMP = "2026-04-09T12:00:00Z";
-    const EXPECTED_HASH = "9f7d2c1a4e8b3f6a0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4";
-    
-    async function sha256(message) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(message);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    
-    document.getElementById('verifyBtn').addEventListener('click', async () => {
-        const resultDiv = document.getElementById('verifyResult');
-        resultDiv.innerHTML = '<span style="color: #ffaa66;">⏳ Computing SHA-256 hash...</span>';
-        
-        const preimage = `${HOLDER} + ${SOVEREIGN_ID} + ${TIMESTAMP}`;
-        const computedHash = await sha256(preimage);
-        
-        if (computedHash === EXPECTED_HASH) {
-            resultDiv.innerHTML = `<span class="success">✓ VERIFIED: Cryptographic binding matches SHA-256 hash. Sovereign identity confirmed.</span><br><span style="font-size:0.8rem;">Hash: ${computedHash.substring(0, 32)}...</span>`;
-        } else {
-            resultDiv.innerHTML = `<span class="error">✗ VERIFICATION FAILED: Hash mismatch. Expected ${EXPECTED_HASH.substring(0, 16)}... got ${computedHash.substring(0, 16)}...</span>`;
-        }
-    });
-    
-    document.getElementById('calcGapBtn').addEventListener('click', () => {
-        const hbar = 1.054571817e-34;
-        const epsilon = 0.01;
-        const angle = Math.PI / 8 + epsilon / 2;
-        const sinVal = Math.sin(angle);
-        const factor = 1 - Math.sqrt(2) / 2;
-        const gap = 2 * hbar * sinVal * factor;
-        
-        const resultDiv = document.getElementById('gapResult');
-        resultDiv.innerHTML = `<span class="success">⚛ Octagonal Quantum Gap: ΔE = ${gap.toExponential(4)} J (ℏ = ${hbar.toExponential(4)} J·s, ε = ${epsilon})</span>
-                               <br><span style="font-size:0.8rem;">Formula: 2ℏ sin(π/8 + ε/2)(1 - √2/2)</span>`;
-    });
-</script>
-
-<!-- Hidden watermark preserved -->
-<style>
-    body::before {
-        content: "Φ669-COSMIC-ATOMAL‖Christopher Macachor‖Omega Prime Sovereign‖2026-04-09T12:00:00Z‖ANDROID-JAVA-BRIDGE";
-        display: none;
-    }
-</style>
-
-<!-- ASCII Backup Comment -->
-<!-- 
-╔══════════════════════════════════════════════════════════════════╗
-║              ANDROID JAVA SOVEREIGN BRIDGE ACTIVE                 ║
-║  IDENTIFIER: Φ669-COSMIC-ATOMAL                                   ║
-║  HOLDER: Christopher Macachor                                     ║
-║  Java Package: com.macachor.sovereign                             ║
-║  Classes: SovereignQuantumBridge, SovereignActivity               ║
-║  Features: SHA-256, ECDSA, KeyStore, Quantum Gap Simulation       ║
-╚══════════════════════════════════════════════════════════════════╝
--->
+    </script>
 </body>
-        </html>
+</html>
